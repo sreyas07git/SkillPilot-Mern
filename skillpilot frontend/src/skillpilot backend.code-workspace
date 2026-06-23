@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../skillpilot backend"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "skillpilot frontend"
+	}
+}

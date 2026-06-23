@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* Add this to your global CSS */
+html, body, #root {
+  background-color: #060b13; /* Matches your UI exactly */
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}

@@ -1,0 +1,249 @@
+/* courses.css */
+
+:root {
+  --bg: #080c14;
+  --surface: #0f1620;
+  --surface2: #161e2e;
+  --border: #1e2d45;
+  --accent: #00d4ff;
+  --accent2: #7c3aed;
+  --accent3: #f59e0b;
+  --text: #e8edf5;
+  --muted: #6b7fa3;
+}
+
+.courses-page {
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+  padding: 40px 6% 60px 6%;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.courses-header h1 {
+  font-family: "Syne", sans-serif;
+  font-size: 3.2rem;
+  font-weight: 800;
+}
+
+.courses-header p {
+  color: var(--muted);
+  max-width: 520px;
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+/* ================= TABS ================= */
+
+.tab-bar {
+  display: flex;
+  gap: 14px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 10px 26px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 0.85rem;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+.tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ================= GRID ================= */
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+/* ================= CARD ================= */
+
+.course-card {
+  background: linear-gradient(180deg, #111827 0%, #0b1220 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px rgba(0, 212, 255, 0.12);
+}
+
+/* ================= THUMB (TOP IMAGE AREA) ================= */
+
+.course-thumb {
+  height: 220px;
+
+  /* These allow dynamic background image from inline style */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.4s ease;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Dark overlay for readability */
+.course-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.05),
+    rgba(0,0,0,0.35)
+  );
+}
+
+/* Icon above overlay */
+.course-thumb svg {
+  font-size: 68px !important;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 12px rgba(255,255,255,0.25));
+}
+
+/* ================= BODY ================= */
+
+.course-body {
+  padding: 12px;
+}
+
+.course-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.course-body h4 {
+  font-family: "Syne", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* ================= META ================= */
+
+.course-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-bar {
+  height: 5px;
+  background: var(--surface2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 999px;
+}
+
+/* ================= FOOTER ================= */
+
+.course-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.course-footer span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.course-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 6px 16px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.course-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* hover zoom */
+
+.course-card:hover {
+  transform: translateY(-8px);
+  transition: all 0.3s ease;
+}
+
+/* preview overlay */
+
+.course-preview {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  transition: 0.3s;
+  text-align: center;
+  padding: 20px;
+}
+
+.course-card:hover .course-preview {
+  opacity: 1;
+}
+
+.preview-meta {
+  font-size: 14px;
+  margin: 10px 0;
+  color: #ccc;
+}
+
+.preview-btn {
+  background: #00d4ff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
